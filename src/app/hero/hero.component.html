@@ -1,0 +1,57 @@
+<section class="hero-section">
+    <div class="slider-container">
+        <!-- Slides -->
+        <div class="slides" [style.transform]="'translateX(-' + (currentSlide * 100) + '%)'">
+            <div class="slide" *ngFor="let slide of slides; let i = index">
+                <div class="slide-background" [style.background-image]="'url(' + slide.imageUrl + ')'"></div>
+
+                <div class="slide-content">
+                    <div class="container">
+                        <div class="slide-text">
+                            <span class="slide-label">{{ slide.title }}</span>
+                            <h1 class="slide-title">{{ slide.subtitle }}</h1>
+                            <p class="slide-description">{{ slide.description }}</p>
+
+                            <!-- Countdown Timer -->
+                            <div class="countdown-timer">
+                                <div class="countdown-item">
+                                    <span class="countdown-number">{{ formatTime(timeLeft.days) }}</span>
+                                    <span class="countdown-label">Day</span>
+                                </div>
+                                <div class="countdown-item">
+                                    <span class="countdown-number">{{ formatTime(timeLeft.hours) }}</span>
+                                    <span class="countdown-label">Hour</span>
+                                </div>
+                                <div class="countdown-item">
+                                    <span class="countdown-number">{{ formatTime(timeLeft.minutes) }}</span>
+                                    <span class="countdown-label">Minute</span>
+                                </div>
+                                <div class="countdown-item">
+                                    <span class="countdown-number">{{ formatTime(timeLeft.seconds) }}</span>
+                                    <span class="countdown-label">Second</span>
+                                </div>
+                            </div>
+
+                            <button class="cta-button">{{ slide.buttonText }}</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button class="slider-nav prev" (click)="prevSlide()">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="slider-nav next" (click)="nextSlide()">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <!-- Slider Dots -->
+        <div class="slider-dots">
+            <button *ngFor="let slide of slides; let i = index" class="dot" [class.active]="i === currentSlide"
+                (click)="goToSlide(i)">
+            </button>
+        </div>
+    </div>
+</section>

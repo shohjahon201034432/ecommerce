@@ -1,0 +1,56 @@
+<header class="header">
+    <div class="container">
+        <div class="header-content">
+            <!-- Logo -->
+            <div class="logo">
+                <h1>XTRAFASHION</h1>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav">
+                <ul class="nav-menu">
+                    <li *ngFor="let item of menuItems" class="nav-item">
+                        <a [href]="item.link" class="nav-link">{{ item.name }}</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <!-- Search Icon -->
+                <button class="action-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+
+                <!-- User Icon -->
+                <button class="action-btn">
+                    <i class="fas fa-user"></i>
+                </button>
+
+                <!-- Cart Icon -->
+                <button class="action-btn cart-btn" (click)="openCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" *ngIf="cartItemCount > 0">{{ cartItemCount }}</span>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" (click)="toggleMenu()">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <nav class="mobile-nav" [class.open]="isMenuOpen">
+            <ul class="mobile-menu">
+                <li *ngFor="let item of menuItems" class="mobile-nav-item">
+                    <a [href]="item.link" class="mobile-nav-link" (click)="toggleMenu()">
+                        {{ item.name }}
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>

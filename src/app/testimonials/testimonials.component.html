@@ -1,0 +1,92 @@
+<section class="testimonials-section">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="section-header">
+            <div class="section-label">TESTIMONIALS</div>
+            <h2 class="section-title">What Customers Say</h2>
+        </div>
+
+        <!-- Testimonials Slider -->
+        <div class="testimonials-slider" (mouseenter)="pauseAutoSlide()" (mouseleave)="resumeAutoSlide()">
+
+            <!-- Testimonials Container -->
+            <div class="testimonials-container">
+                <div class="testimonials-track" [style.transform]="'translateX(-' + (currentTestimonial * 100) + '%)'">
+
+                    <div class="testimonial-slide" *ngFor="let testimonial of testimonials; let i = index">
+                        <div class="testimonial-content">
+                            <!-- Customer Image -->
+                            <div class="customer-image-container">
+                                <img [src]="testimonial.image" [alt]="testimonial.name" class="customer-image">
+                                <div class="image-border"></div>
+                            </div>
+
+                            <!-- Testimonial Text -->
+                            <div class="testimonial-text">
+                                <div class="quote-icon">
+                                    <i class="fas fa-quote-left"></i>
+                                </div>
+
+                                <p class="testimonial-message">{{ testimonial.text }}</p>
+
+                                <!-- Rating Stars -->
+                                <div class="testimonial-rating">
+                                    <div class="stars">
+                                        <i *ngFor="let star of generateStars(testimonial.rating)" class="fas fa-star"
+                                            [class.filled]="star === 1">
+                                        </i>
+                                    </div>
+                                </div>
+
+                                <!-- Customer Name -->
+                                <div class="customer-name">
+                                    <h4>{{ testimonial.name }}</h4>
+                                    <span class="customer-title">Verified Customer</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Arrows -->
+            <button class="testimonial-nav prev" (click)="prevTestimonial()">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="testimonial-nav next" (click)="nextTestimonial()">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <!-- Dots Indicator -->
+            <div class="testimonial-dots">
+                <button *ngFor="let testimonial of testimonials; let i = index" class="dot"
+                    [class.active]="i === currentTestimonial" (click)="goToTestimonial(i)">
+                </button>
+            </div>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="trust-badges">
+            <div class="trust-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>Secure Shopping</span>
+            </div>
+            <div class="trust-badge">
+                <i class="fas fa-shipping-fast"></i>
+                <span>Fast Delivery</span>
+            </div>
+            <div class="trust-badge">
+                <i class="fas fa-undo"></i>
+                <span>Easy Returns</span>
+            </div>
+            <div class="trust-badge">
+                <i class="fas fa-headset"></i>
+                <span>24/7 Support</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Decorations -->
+    <div class="bg-decoration decoration-1"></div>
+    <div class="bg-decoration decoration-2"></div>
+</section>

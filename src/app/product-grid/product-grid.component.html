@@ -1,0 +1,73 @@
+<section class="product-grid-section">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="section-header">
+            <div class="section-badge">{{ sectionSubtitle }}</div>
+            <h2 class="section-title">{{ sectionTitle }}</h2>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid">
+            <app-product-card *ngFor="let product of products; trackBy: trackByFn" [product]="product">
+            </app-product-card>
+        </div>
+
+        <!-- View Cart Button -->
+        <div class="section-footer" *ngIf="cartItems.length > 0">
+            <button class="view-cart-btn" (click)="viewCart()">
+                <i class="fas fa-shopping-cart"></i>
+                View Cart ({{ cartItems.length }})
+            </button>
+        </div>
+    </div>
+
+    <!-- Decorative Elements -->
+    <div class="decorative-circle circle-1"></div>
+    <div class="decorative-circle circle-2"></div>
+</section>
+
+<!-- Cart Notification Styles -->
+<style>
+    .cart-notification {
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        background: #28a745;
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        z-index: 10000;
+        animation: slideInRight 0.3s ease-out, fadeOut 0.3s ease-in 2.7s;
+        animation-fill-mode: both;
+    }
+
+    .notification-content {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 500;
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes fadeOut {
+        from {
+            opacity: 1;
+        }
+
+        to {
+            opacity: 0;
+        }
+    }
+</style>

@@ -1,0 +1,56 @@
+<div class="product-card" (click)="onProductClick()" (mouseenter)="isHovered = true" (mouseleave)="isHovered = false">
+    <div class="product-image-container">
+        <img [src]="product.imageUrl" [alt]="product.name" class="product-image">
+
+        <div class="badges">
+            <span class="badge sale-badge" *ngIf="product.isOnSale">
+                Sale! {{ getDiscountPercentage() }}%
+            </span>
+            <span class="badge new-badge" *ngIf="product.isNewArrival">
+                New Arrival
+            </span>
+        </div>
+
+        <div class="quick-actions" [class.visible]="isHovered">
+            <button class="quick-action" title="Quick View">
+                <i class="fas fa-eye"></i>
+            </button>
+            <button class="quick-action" title="Add to Wishlist">
+                <i class="fas fa-heart"></i>
+            </button>
+            <button class="quick-action" title="Compare">
+                <i class="fas fa-balance-scale"></i>
+            </button>
+        </div>
+
+        <div class="cart-overlay" [class.visible]="isHovered">
+            <button class="add-to-cart-btn" (click)="onAddToCart($event)" [disabled]="!product.inStock">
+                <i class="fas fa-shopping-cart"></i>
+                {{ product.inStock ? 'Add to Cart' : 'Out of Stock' }}
+            </button>
+        </div>
+    </div>
+
+    <div class="product-info">
+        <div class="product-category">{{ product.category }}</div>
+        <h3 class="product-name">{{ product.name }}</h3>
+
+        <div class="product-rating">
+            <div class="stars">
+                <i *ngFor="let star of generateStars(product.rating)" class="fas fa-star" [class.filled]="star === 1">
+                </i>
+            </div>
+            <span class="rating-text">Rated {{ product.rating }} out of 5</span>
+        </div>
+
+        <div class="product-price">
+            <span class="current-price">${{ product.price }}</span>
+            <span class="original-price" *ngIf="product.originalPrice && product.originalPrice > product.price">
+                Original price was: ${{ product.originalPrice }}.
+            </span>
+            <span class="price-current" *ngIf="product.originalPrice && product.originalPrice > product.price">
+                Current price is: ${{ product.price }}.
+            </span>
+        </div>
+    </div>
+</div>
